@@ -782,7 +782,7 @@
     const row = (l, v, st) => `<div style="display:flex;justify-content:space-between;gap:12px;${st || ""}"><span>${l}</span><span>${v}</span></div>`;
     const eur = (n) => "€" + (Math.round(n * 100) / 100).toLocaleString("it-IT", { maximumFractionDigits: 2 });
     let rows = "";
-    groups.forEach((n, p) => { rows += row(`${eur(p)} × ${n} ${n === 1 ? T.night : T.nights}`, eur(p * n)); });
+    groups.forEach((n, p) => { rows += row(`${eur(p)} × ${n} ${n === 1 ? T.night : T.nights}`, eur(Math.round(p * n))); });
     const extra = Math.max(0, guests - (rules.baseOccupancy || 2));
     if (b.extraGuestTotal > 0) rows += row(`${T.extraGuestFee} (${eur(rules.extraGuestFeePerNight)} × ${extra} × ${b.nights})`, eur(b.extraGuestTotal));
     if (b.cleaning > 0) rows += row(T.cleaning, eur(b.cleaning));

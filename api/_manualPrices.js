@@ -78,3 +78,47 @@ function franzNightly(colIndex) {
 export const FRANZ1_PRICES = franzNightly(1);
 export const FRANZ2_PRICES = franzNightly(2);
 export const FRANZ3_PRICES = franzNightly(3);
+
+// ---- Baita Madera: prezzo a notte del calendario SmartPMS (tariffa Standard), una settimana sabato -> sabato ----
+// Prezzo finale sul sito = prezzo SmartPMS meno il 18 per cento; il prezzo settimanale è arrotondato all'euro e diviso per 7 notti.
+// Settimane non elencate = non prenotabili. Le date occupate arrivano comunque dall'iCal.
+export const MADERA_DISCOUNT_PERCENT = 18;
+const MADERA_WEEKS = [
+  ["2026-12-05", 156],
+  ["2026-12-12", 156],
+  ["2026-12-19", 219],
+  ["2026-12-26", 292],
+  ["2027-01-02", 219],
+  ["2027-01-09", 146],
+  ["2027-01-16", 146],
+  ["2027-01-23", 146],
+  ["2027-01-30", 219],
+  ["2027-02-06", 219],
+  ["2027-02-13", 219],
+  ["2027-02-20", 219],
+  ["2027-02-27", 219],
+  ["2027-03-06", 187],
+  ["2027-03-13", 187],
+  ["2027-03-20", 187],
+  ["2027-03-27", 187],
+  ["2027-04-03", 146],
+  ["2027-04-10", 146],
+  ["2027-04-17", 146],
+  ["2027-04-24", 146],
+];
+
+function maderaNightly() {
+  const out = {};
+  for (const [start, nightly] of MADERA_WEEKS) {
+    const weeklyFinal = Math.round((nightly * 7 * (100 - MADERA_DISCOUNT_PERCENT)) / 100); // aritmetica intera
+    const perNight = weeklyFinal / 7;
+    const d = new Date(start + "T00:00:00Z");
+    for (let i = 0; i < 7; i++) {
+      out[d.toISOString().slice(0, 10)] = perNight;
+      d.setUTCDate(d.getUTCDate() + 1);
+    }
+  }
+  return out;
+}
+
+export const MADERA_PRICES = maderaNightly();

@@ -1,4 +1,4 @@
-import { TOILA_PRICES, CANTONI_PRICES, FRANZ1_PRICES, FRANZ2_PRICES, FRANZ3_PRICES } from "./_manualPrices.js";
+import { TOILA_PRICES, CANTONI_PRICES, FRANZ1_PRICES, FRANZ2_PRICES, FRANZ3_PRICES, MADERA_PRICES } from "./_manualPrices.js";
 // /api/_config.js
 // Configurazione centrale: per ogni proprietà, il link iCal (SmartPMS), l'ID PriceLabs
 // e le regole di pricing (pulizia + supplemento ospiti extra).
@@ -161,6 +161,22 @@ export const PROPERTIES = {
     cleaningFeeBase: 0,
     cleaningFeePerGuest: 0,
     baseOccupancy: 4,
+    extraGuestFeePerNight: 0,
+    petFee: 0,
+    stripeAccountId: null,
+    commissionPercent: 15,
+    platformOwned: true,
+  },
+  "baita-madera": {
+    depositOnly: true, // si paga solo l'acconto del 25% online, il saldo in struttura
+    stayRule: SATURDAY_WEEK_RULE, // sabato-sabato, minimo 7 notti
+    manualPrices: MADERA_PRICES, // prezzi SmartPMS -18%, settimane sabato-sabato
+    manualMinStay: 7,
+    icalUrl:
+      "https://pms-api.smartness.com/api/3.0/room-types/generate-ics/50635477524953444866694e636958753243774c7a673d3d.ics",
+    cleaningFeeBase: 0,
+    cleaningFeePerGuest: 0,
+    baseOccupancy: 2,
     extraGuestFeePerNight: 0,
     petFee: 0,
     stripeAccountId: null,
